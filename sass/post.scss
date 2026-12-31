@@ -140,6 +140,14 @@
   }
 }
 
+.blog-posts {
+  .post-list .post-date {
+    display: inline-block;
+    width: 5.5em;
+    white-space: nowrap;
+  }
+}
+
 .post-content{
   /* Set images in posts to the full width of the body */
   img {
