@@ -1,21 +1,16 @@
-{% import "macros/date.html" as date_macros -%} {% import "macros/head.html" as
-head_macros -%} {% import "macros/menu.html" as menu_macros -%} {% import
-"macros/post.html" as post_macros -%} {% import "macros/title.html" as
-title_macros -%}
-
 <!DOCTYPE html>
 <html lang="{%- if config.default_language -%}{{ config.default_language }}{%- else -%}en{%- endif -%}">
 
 <head>
   <title>{%- block title %}{{ config.title }}{% endblock title -%}</title>
-  {{ head_macros::head(config=config) }} {%- if config.generate_rss %}
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{
-    get_url(path=" rss.xml") | safe }}"> {% endif -%} {%- if
-  config.extra.favicon %}
-  <link rel="shortcut icon" type="{{
-    config.extra.favicon_mimetype | default(value=" image/x-icon") }}" href="{{
-    config.extra.favicon | safe }}"> {% endif -%} {%- block extra_head %} {%
-  endblock extra_head -%}
+  {{ <terminimal.head config={config} /> }}
+  {%- if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="{{ get_url(path="atom.xml") | safe }}">
+  {% endif -%}
+  {%- if config.extra.favicon %}
+  <link rel="shortcut icon" type="{{ config.extra.favicon_mimetype | default(value="image/x-icon") }}" href="{{ config.extra.favicon | safe }}">
+  {% endif -%}
+  {%- block extra_head %}{% endblock extra_head -%}
 </head>
 
 <body class="">
@@ -24,9 +19,11 @@ title_macros -%}
     <header class="header">
       <div class="header__inner">
         <div class="header__logo">
-          {%- if config.logo_home_link %} {% set logo_link =
-          config.logo_home_link %} {% else %} {% set logo_link =
-          config.base_url %} {% endif -%}
+          {%- if config.extra.logo_home_link %}
+          {% set logo_link = config.extra.logo_home_link %}
+          {% else %}
+          {% set logo_link = config.base_url %}
+          {% endif -%}
           <a href="{{ logo_link | safe }}" style="text-decoration: none">
             <div class="logo">
               {% block logo_content %} {%- if config.extra.logo_text %} {{
@@ -38,8 +35,7 @@ title_macros -%}
         </div>
       </div>
 
-      {% block header_menu %} {{ menu_macros::menu(config=config,
-      current_path=current_path) }} {% endblock header_menu %}
+      {% block header_menu %}{{ <terminimal.menu config={config} current_url={current_url} /> }}{% endblock header_menu %}
     </header>
     {% endblock header %}
 
@@ -101,9 +97,9 @@ title_macros -%}
     <footer class="footer">
       <div class="source">
         <span>{{ config.extra.copyright_html | safe }}<br /></span>
-        <span>{{ date_macros::now_year() }} | {{ config.extra.author }}<br /></span>
+        <span>{{ <terminimal.now_year /> }} | {{ config.extra.author }}<br /></span>
         <div class="timestamp"><a href="https://github.com/ragebflame/ragebflame.pages.dev" target="_blank">Source
-            code</a> :: Cached @ {{ date_macros::timestamp() }}<br /></div>
+            code</a> :: Cached @ {{ now() | date(format="%H:%M - %d/%m/%y") }}<br /></div>
       </div>
     </footer>
     {% endblock footer %}

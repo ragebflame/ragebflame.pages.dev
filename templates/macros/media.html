@@ -1,0 +1,43 @@
+{% component media.figure(src, alt="", position="", style="", caption_position="", caption="", caption_style="", @config) -%}
+{%- if src -%}
+{%- set abspath = "/static/" ~ src -%}
+{%- set meta = get_image_metadata(path=abspath) -%}
+{%- set width = meta.width -%}
+{%- set height = meta.height -%}
+{%- set_global srcset_list = "" -%}
+{%- for s in config.extra.images_sizes -%}
+{%- if width >= s -%}
+{%- set resized = resize_image(path=abspath, width=s, op="fit_width", format="webp", quality=90) -%}
+{%- set element = resized.url ~ " " ~ s ~ "w" -%}
+{%- if srcset_list -%}{%- set_global srcset_list = srcset_list ~ ", " -%}{%- endif -%}
+{%- set_global srcset_list = srcset_list ~ element -%}
+{%- endif -%}
+{%- endfor -%}
+{%- set default_resized = resize_image(path=abspath, width=config.extra.images_default_size, op="fit_width", format="webp", quality=90) -%}
+<figure class="{% if position %}{{ position }}{% else %}center{% endif %}"><img alt="{{ alt }}" src="{{ default_resized.url | safe }}" srcset="{{ srcset_list | safe }}" width="{{ width }}" height="{{ height }}" style="aspect-ratio: {{ width }}/{{ height }};" />{% if caption %}<figcaption class="{% if caption_position %}{{ caption_position }}{% else %}center{% endif %}"{% if caption_style %} style="{{ caption_style | safe }}"{% endif %}>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endif -%}
+{% endcomponent media.figure %}
+
+{% component media.image(src, alt="", position="", style="", @config) -%}
+{%- set abspath = "/static/" ~ src -%}
+{%- set meta = get_image_metadata(path=abspath) -%}
+{%- set width = meta.width -%}
+{%- set height = meta.height -%}
+{%- set_global srcset_list = "" -%}
+{%- for s in config.extra.images_sizes -%}
+{%- if width >= s -%}
+{%- set resized = resize_image(path=abspath, width=s, op="fit_width", format="webp", quality=90) -%}
+{%- set element = resized.url ~ " " ~ s ~ "w" -%}
+{%- if srcset_list -%}{%- set_global srcset_list = srcset_list ~ ", " -%}{%- endif -%}
+{%- set_global srcset_list = srcset_list ~ element -%}
+{%- endif -%}
+{%- endfor -%}
+{%- set default_resized = resize_image(path=abspath, width=config.extra.images_default_size, op="fit_width", format="webp", quality=90) -%}
+<img alt="{{ alt }}" src="{{ default_resized.url | safe }}" srcset="{{ srcset_list | safe }}" width="{{ width }}" height="{{ height }}" style="aspect-ratio: {{ width }}/{{ height }}; {% if style %}{{ style }}{% endif %}" class="{% if position %}{{ position }}{% endif %}" />
+{% endcomponent media.image %}
+
+{% component media.gif(src, alt="", position="", style="") -%}
+{%- if src -%}
+<img src="{{ src | safe }}" {% if alt %}alt="{{ alt }}" {% endif %}class="gif {% if position %}{{ position }}{% else %}center{% endif %}" style="{% if style %}{{ style | safe }}; {% endif %}aspect-ratio: 480/272;" width="480" height="272" />
+{%- endif -%}
+{% endcomponent media.gif %}

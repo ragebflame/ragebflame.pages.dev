@@ -25,10 +25,12 @@ generate_feeds = true
 # Use `rss.xml` for RSS feeds and `atom.xml` for ATOM.
 feed_filenames = ["atom.xml"]
 
-[markdown]
+[markdown.highlighting]
 # Code highlighting
-highlight_code = true
-highlight_theme = "dracula"
+theme = "dracula"
+error_on_missing_language = true
+
+[extra]
 
 # Whether external links are to be opened in a new tab
 # If this is true, a `rel="noopener"` will always automatically be added for security reasons
@@ -39,8 +41,6 @@ external_links_no_follow = true
 
 # Whether to set rel="noreferrer" for all external links
 external_links_no_referrer = true
-
-[extra]
 
 # One of: blue, green, orange, pink, red.
 # Defaults to blue.

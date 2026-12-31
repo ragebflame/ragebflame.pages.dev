@@ -7,7 +7,7 @@ A list of items I'd like to obtain. An [Amazon wish list](https://www.amazon.co.
 
 📅 *Last updated: 10/10/2026*
 
-{{ gif(src="/img/pages/fry.webp", alt="", position="center") }}
+{{ <media.gif src="/img/pages/fry.webp" alt="" position="center" /> }}
 
 ### Books 📚
 
